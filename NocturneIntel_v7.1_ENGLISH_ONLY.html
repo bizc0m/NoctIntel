@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOCTURNE INTEL — v7.1 English Only</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f5f3ef;
+  --surface:#ffffff;
+  --border:#e2ddd6;
+  --border2:#c8c2b8;
+  --text:#1a1814;
+  --muted:#6b6560;
+  --dim:#9c9690;
+  --gold:#8b6914;
+  --gold-bg:#fdf6e3;
+  --gold-bdr:#d4a929;
+  --red:#b83225;
+  --red-bg:#fdf0ee;
+  --blue:#1a4a7a;
+  --blue-bg:#eef3fa;
+  --green:#1a6b3c;
+  --green-bg:#eef7f2;
+  --purple:#6b3fa0;
+  --teal:#1a6b6b;
+
+  /* categories — readable on a light background */
+  --c-nightlife:#8b6914;
+  --c-music:#b83225;
+  --c-culture:#6b3fa0;
+  --c-tech:#1a4a7a;
+  --c-luxury:#5d4e37;
+  --c-biz:#1a6b3c;
+}
+
+html{font-size:14px}
+body{background:var(--bg);color:var(--text);font-family:'IBM Plex Mono',monospace;font-weight:300;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input,select,textarea{font:inherit}
+button,a,[onclick]{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ─── HEADER ─── */
+header{background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:2px solid var(--text);padding:0 28px;display:flex;align-items:center;height:60px;gap:20px;position:sticky;top:0;z-index:200}
+.brand-wrap{display:flex;align-items:baseline;gap:10px;flex-shrink:0}
+.logo{font-family:'Bebas Neue',cursive;font-size:26px;letter-spacing:6px;color:var(--text);display:flex;align-items:center;gap:9px;flex-shrink:0}
+.brand-version{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--gold);border:1px solid var(--gold-bdr);padding:2px 6px;text-transform:uppercase}
+.brand-tagline{font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+.pip{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hsep{flex:1}
+.live-tag{display:flex;align-items:center;gap:6px;font-size:9px;letter-spacing:3px;color:var(--red);font-weight:500}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:pulse .9s ease-in-out infinite}
+#clock{font-size:10px;letter-spacing:2px;color:var(--muted)}
+.vip-badge{background:var(--text);color:var(--surface);font-size:9px;letter-spacing:3px;padding:5px 12px}
+
+/* ─── SUBNAV ─── */
+nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 28px;display:flex;gap:0;overflow-x:auto;position:sticky;top:60px;z-index:199}
+nav::-webkit-scrollbar{display:none}
+.ntab{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);padding:11px 16px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;transition:all .15s;user-select:none;font-weight:400}
+.ntab:hover{color:var(--text)}
+.ntab.on{color:var(--gold);border-bottom-color:var(--gold);font-weight:500}
+
+/* ─── SELECTION BAR ─── */
+#sel-bar{display:none;background:var(--blue);color:#fff;padding:10px 28px;align-items:center;gap:16px;position:sticky;top:103px;z-index:198}
+#sel-bar.on{display:flex}
+.sel-count{font-size:11px;letter-spacing:1px;font-weight:500}
+.sel-actions{display:flex;gap:8px;margin-left:auto}
+.sel-btn{font-size:9px;letter-spacing:2px;text-transform:uppercase;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);padding:5px 14px;cursor:pointer;transition:all .15s;font-family:'IBM Plex Mono',monospace}
+.sel-btn:hover{background:rgba(255,255,255,.3)}
+.sel-btn.danger{background:rgba(184,50,37,.5);border-color:rgba(184,50,37,.7)}
+
+/* ─── LAYOUT ─── */
+.app{display:grid;grid-template-columns:260px 1fr 260px;min-height:calc(100vh - 103px)}
+
+/* ─── LEFT ─── */
+.left-col{background:var(--surface);border-right:1px solid var(--border);padding:20px;display:flex;flex-direction:column;gap:24px;overflow-y:auto;max-height:calc(100vh - 103px);position:sticky;top:103px}
+.left-col::-webkit-scrollbar{width:3px}
+.left-col::-webkit-scrollbar-thumb{background:var(--border2)}
+.sec-title{font-size:8px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);font-weight:500;padding-bottom:8px;border-bottom:1px solid var(--border);margin-bottom:10px}
+.trend-list{display:flex;flex-direction:column;gap:9px}
+.trend-item{display:flex;flex-direction:column;gap:3px;border:1px solid transparent;padding:5px 6px;cursor:pointer;transition:background .12s,border-color .12s}
+.trend-item:hover{background:var(--bg);border-color:var(--border)}
+.trend-row{display:flex;justify-content:space-between;align-items:center}
+.trend-name{font-size:11px;color:var(--text)}
+.trend-pct{font-family:'Bebas Neue',cursive;font-size:15px;color:var(--gold)}
+.trend-track{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.trend-fill{height:100%;background:var(--gold);border-radius:2px;transition:width 1.2s ease}
+.trend-fill.blue{background:var(--blue)}
+.src-list{display:flex;flex-direction:column;gap:3px}
+.src-item{display:flex;align-items:center;gap:7px;padding:5px 7px;font-size:10px;color:var(--muted);cursor:pointer;border:1px solid transparent;transition:all .12s}
+.src-item:hover{background:var(--bg);border-color:var(--border);color:var(--text)}
+.src-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.src-ok{margin-left:auto;font-size:9px;color:var(--green)}
+.scr-btn{width:100%;padding:10px;background:var(--text);color:var(--surface);font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;transition:background .15s}
+.scr-btn:hover{background:var(--gold)}
+.scr-btn:disabled{opacity:.5;cursor:not-allowed}
+#scr-msg{font-size:10px;color:var(--muted);margin-top:6px;display:none;text-align:center}
+
+/* ─── CENTER ─── */
+.center-col{background:var(--bg);display:flex;flex-direction:column}
+.stat-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-bottom:1px solid var(--border)}
+.sbc{background:var(--surface);padding:9px 12px}
+.sbc-val{font-family:'Bebas Neue',cursive;font-size:22px;line-height:1;color:var(--text)}
+.sbc-val.gold{color:var(--gold)}.sbc-val.red{color:var(--red)}.sbc-val.blue{color:var(--blue)}
+.sbc-lbl{font-size:7px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.sbc-sub{font-size:9px;color:var(--gold);margin-top:1px}
+.search-bar{background:var(--surface);border-bottom:1px solid var(--border);padding:9px 18px;display:flex;gap:9px;align-items:center}
+.search-input{flex:1;background:var(--bg);border:1px solid var(--border);padding:7px 11px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text);outline:none;transition:border-color .15s}
+.search-input:focus{border-color:var(--gold)}
+.search-input::placeholder{color:var(--dim)}
+select.sort-sel{font-family:'IBM Plex Mono',monospace;font-size:10px;border:1px solid var(--border);padding:7px 8px;background:var(--surface);color:var(--text);outline:none;cursor:pointer}
+.go-btn{background:var(--text);color:var(--surface);font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;border:none;padding:7px 14px;cursor:pointer;transition:background .15s;white-space:nowrap}
+.go-btn:hover{background:var(--gold)}
+.go-btn.outline{background:none;border:1px solid var(--border2);color:var(--text)}
+.go-btn.outline:hover{background:var(--text);color:var(--surface);border-color:var(--text)}
+.go-btn.danger{background:var(--red)}
+.go-btn.danger:hover{background:#8b1f16}
+.filters{background:var(--surface);border-bottom:1px solid var(--border);padding:7px 18px;display:flex;gap:5px;flex-wrap:wrap}
+.chip{font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all .12s;user-select:none;background:var(--surface)}
+.chip:hover{border-color:var(--border2);color:var(--text)}
+.chip.on{border-color:var(--gold);color:var(--gold);background:var(--gold-bg);font-weight:500}
+.chip.comp.on{border-color:var(--purple);color:var(--purple);background:#f5eeff}
+
+/* ─── FEED ─── */
+#feed{padding:0 18px 80px;overflow-y:auto;flex:1}
+#feed::-webkit-scrollbar{width:4px}
+#feed::-webkit-scrollbar-thumb{background:var(--border2)}
+.loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:60px}
+.spinner{width:28px;height:28px;border:2px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.load-text{font-size:10px;letter-spacing:3px;color:var(--muted)}
+.empty-state{padding:60px 20px;text-align:center;font-size:12px;color:var(--muted);line-height:2.2}
+
+/* ─── ARTICLE CARD ─── */
+.article{background:linear-gradient(135deg,var(--article-bg,#fff) 0%,#fff 78%);border:1px solid var(--article-border,var(--border));border-left:7px solid var(--article-accent,var(--border2));margin-top:10px;padding:14px 16px 14px 14px;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s,background .15s;animation:fadeup .3s ease backwards;display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start;position:relative;overflow:hidden}
+.article::after{content:'';position:absolute;right:0;top:0;width:5px;height:100%;background:var(--article-accent,var(--border2));opacity:.55}
+@keyframes fadeup{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.article:hover{border-left-width:4px;box-shadow:0 8px 26px rgba(26,24,20,.08);transform:translateY(-1px)}
+.article.selected{outline:2px solid var(--article-accent,var(--gold));box-shadow:0 0 0 3px rgba(255,255,255,.8) inset}
+.article.urgency-now{border-left-color:var(--red)}
+.article.urgency-today{border-left-color:var(--blue)}
+
+/* checkbox */
+.art-check{width:16px;height:16px;border:1.5px solid var(--border2);background:var(--surface);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;transition:all .12s}
+.art-check:hover{border-color:var(--gold)}
+.art-check.checked{background:var(--gold);border-color:var(--gold)}
+.art-check.checked::after{content:'✓';color:#fff;font-size:10px;font-weight:500;line-height:1}
+
+.art-body{min-width:0}
+.art-meta{display:flex;align-items:center;gap:7px;margin-bottom:5px;flex-wrap:wrap}
+.art-source{font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:500}
+.art-cat{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.badge{font-size:8px;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;font-weight:500}
+.badge-now{background:var(--red-bg);color:var(--red);border:1px solid var(--red)}
+.badge-today{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue)}
+.badge-wiki{background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-bdr)}
+.badge-comp{background:#f5eeff;color:var(--purple);border:1px solid #c39bd3}
+.art-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:400;line-height:1.32;color:var(--text);margin-bottom:6px;transition:color .15s}
+.article:hover .art-title{color:var(--gold)}
+.article.selected .art-title{color:var(--gold)}
+.art-excerpt{font-size:11px;color:var(--muted);line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:7px}
+.article.expanded .art-excerpt{display:block;-webkit-line-clamp:unset;overflow:visible}
+.inline-detail{margin-top:12px;padding:13px 14px;background:rgba(255,255,255,.74);border:1px solid var(--article-border,var(--border));border-left:3px solid var(--article-accent,var(--gold))}
+.inline-head{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.inline-summary{font-family:'Playfair Display',serif;font-size:16px;line-height:1.7;color:var(--text);margin-bottom:10px}
+.inline-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}
+.inline-tag{font-size:8px;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;border:1px solid var(--article-border,var(--border));background:#fff;color:var(--muted)}
+.inline-actions{display:flex;gap:7px;flex-wrap:wrap}
+.inline-action{font-size:9px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border:1px solid var(--article-border,var(--border));background:#fff;color:var(--text);padding:7px 10px;cursor:pointer;font-family:'IBM Plex Mono',monospace}
+.inline-action:hover{background:var(--article-accent,var(--gold));border-color:var(--article-accent,var(--gold));color:#fff}
+.art-foot{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.art-time{font-size:9px;letter-spacing:1px;color:var(--dim)}
+.art-tag{font-size:9px;padding:1px 6px;background:var(--bg);border:1px solid var(--border);color:var(--muted)}
+.art-heat{margin-left:auto;font-family:'Bebas Neue',cursive;font-size:20px;line-height:1;color:var(--border2)}
+.art-heat.high{color:var(--gold)}.art-heat.max{color:var(--red)}
+
+/* SHARE ROW SUR LA CARD */
+.art-share-row{display:flex;align-items:center;gap:4px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.art-share-btn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:22px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:10px;cursor:pointer;transition:all .12s;text-decoration:none;font-family:'IBM Plex Mono',monospace;flex-shrink:0}
+.art-share-btn:hover{background:var(--text);color:var(--surface);border-color:var(--text)}
+.art-share-btn.tw:hover{background:#000;border-color:#000;color:#fff}
+.art-share-btn.wa:hover{background:#25d366;border-color:#25d366;color:#fff}
+.art-share-btn.li:hover{background:#0077b5;border-color:#0077b5;color:#fff}
+.art-share-btn.det{background:var(--gold-bg);color:var(--gold);border-color:var(--gold-bdr);font-weight:500}
+.art-share-btn.det:hover{background:var(--gold);color:#fff}
+
+/* ─── RIGHT ─── */
+.right-col{background:var(--surface);border-left:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;max-height:calc(100vh - 103px);position:sticky;top:103px}
+.right-col::-webkit-scrollbar{width:3px}
+.right-col::-webkit-scrollbar-thumb{background:var(--border)}
+.rsec{padding:18px;border-bottom:1px solid var(--border)}
+.rsec-title{font-size:8px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);font-weight:500;padding-bottom:8px;border-bottom:1px solid var(--border);margin-bottom:11px;display:flex;justify-content:space-between;align-items:center}
+.rsec-title span{color:var(--gold)}
+.city-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.city-cell{padding:8px 9px;border:1px solid var(--border);background:linear-gradient(180deg,#fff,var(--bg));cursor:pointer;transition:all .12s}
+.city-cell:hover{border-color:var(--gold-bdr);background:var(--gold-bg)}
+.city-name{font-size:7px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+.city-temp{font-family:'Bebas Neue',cursive;font-size:20px;color:var(--text);line-height:1.1}
+.city-temp.hot{color:var(--gold)}
+.city-status{font-size:8px;color:var(--dim);margin-top:1px}
+.sig-list{display:flex;flex-direction:column;gap:7px}
+.intel-frame{border:2px solid var(--text);background:linear-gradient(180deg,#fff,var(--bg));padding:12px;box-shadow:0 8px 28px rgba(26,24,20,.08)}
+.sig{padding:9px 11px;background:var(--bg);border:1px solid var(--border);border-left:3px solid var(--gold)}
+.sig.red{border-left-color:var(--red)}.sig.blue{border-left-color:var(--blue)}
+.sig-type{font-size:7px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:3px;font-weight:500}
+.sig.red .sig-type{color:var(--red)}.sig.blue .sig-type{color:var(--blue)}
+.sig-text{font-family:'Playfair Display',serif;font-size:12px;font-style:italic;color:var(--text);line-height:1.4}
+.sig-from{font-size:8px;color:var(--dim);margin-top:3px}
+.ad-slot{margin-top:12px;border:1px dashed var(--border2);background:#fff;padding:14px 12px;min-height:82px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.ad-label{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.ad-copy{font-family:'Playfair Display',serif;font-size:13px;color:var(--muted);line-height:1.45}
+.brief-box{background:var(--gold-bg);border:1px solid var(--gold-bdr);padding:12px;font-size:11px;color:var(--text);line-height:1.7;max-height:230px;overflow-y:auto}
+.brief-link{display:block;color:var(--text);text-decoration:none;border-bottom:1px solid rgba(139,105,20,.22);padding:7px 0}
+.brief-link:hover{color:var(--gold)}
+.brief-link strong{font-family:'Bebas Neue',cursive;font-size:16px;letter-spacing:1px;margin-right:4px}
+.brief-source{display:block;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.brief-btn{margin-top:8px;font-size:9px;letter-spacing:2px;text-transform:uppercase;background:none;border:1px solid var(--gold-bdr);color:var(--gold);padding:5px 12px;cursor:pointer;font-family:'IBM Plex Mono',monospace;transition:all .15s}
+.brief-btn:hover{background:var(--gold);color:#fff}
+
+/* ─── DETAIL PANEL (slide-in, pas overlay) ─── */
+#detail{display:none;position:fixed;inset:0;z-index:300;background:var(--bg);overflow-y:auto;padding:0}
+#detail.on{display:block}
+
+.det-topbar{background:var(--surface);border-bottom:2px solid var(--text);padding:0 28px;height:60px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:10}
+.det-back-btn{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text);cursor:pointer;padding:8px 14px;border:1px solid var(--border2);background:var(--surface);font-family:'IBM Plex Mono',monospace;transition:all .15s}
+.det-back-btn:hover{background:var(--text);color:var(--surface);border-color:var(--text)}
+.det-topbar-source{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:500}
+.det-topbar-sep{flex:1}
+.det-heat{font-family:'Bebas Neue',cursive;font-size:28px;color:var(--gold)}
+.det-urgency{font-size:8px;letter-spacing:3px;padding:3px 10px;font-weight:500}
+
+.det-body{max-width:820px;margin:0 auto;padding:38px 40px 100px}
+.det-title{font-family:'Playfair Display',serif;font-size:36px;font-weight:400;color:var(--text);line-height:1.2;margin-bottom:12px}
+.det-meta{font-size:10px;letter-spacing:1px;color:var(--muted);margin-bottom:8px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.det-city{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue);font-size:9px;letter-spacing:1px;padding:2px 8px}
+.det-relevance{background:var(--gold-bg);border:1px solid var(--gold-bdr);color:var(--gold);padding:10px 14px;font-size:12px;line-height:1.55;margin-bottom:20px;display:none}
+.det-excerpt{font-family:'Playfair Display',serif;font-size:19px;font-weight:400;color:var(--muted);line-height:1.8;margin-bottom:24px}
+.det-comp{background:#f5eeff;border:1px solid #c39bd3;color:var(--purple);padding:9px 14px;font-size:11px;margin-bottom:18px;display:none}
+.det-comp.on{display:block}
+
+/* SHARE ROW inside detail */
+.det-action-row{display:flex;align-items:center;gap:10px;margin-bottom:32px;flex-wrap:wrap}
+.det-read-btn{display:inline-flex;align-items:center;gap:8px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-bdr);padding:9px 18px;text-decoration:none;font-weight:500;transition:all .15s}
+.det-read-btn:hover{background:var(--gold);color:#fff}
+.share-sep{width:1px;height:28px;background:var(--border2)}
+.social-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.social-btn{display:inline-flex;align-items:center;gap:5px;font-size:9px;letter-spacing:1px;padding:8px 12px;border:1px solid var(--border);color:var(--text);cursor:pointer;background:var(--surface);transition:all .15s;text-decoration:none;font-family:'IBM Plex Mono',monospace}
+.social-btn:hover{border-color:var(--text);background:var(--text);color:var(--surface)}
+.social-btn.tw:hover{background:#000;border-color:#000}
+.social-btn.li:hover{background:#0077b5;border-color:#0077b5;color:#fff}
+.social-btn.wa:hover{background:#25d366;border-color:#25d366;color:#fff}
+.social-btn.mail:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.copy-link-btn{font-size:9px;letter-spacing:1px;padding:8px 12px;border:1px solid var(--border);color:var(--muted);cursor:pointer;background:var(--surface);transition:all .15s;font-family:'IBM Plex Mono',monospace}
+.copy-link-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* DIVIDER in detail */
+.det-divider{height:1px;background:var(--border);margin:28px 0}
+
+/* WIKI inside detail */
+.wiki-heading{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--blue);border-bottom:2px solid var(--blue-bg);padding-bottom:7px;margin-bottom:12px;font-weight:500}
+#wiki-entries{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.we{padding:11px 13px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--blue)}
+.we-meta{font-size:8px;letter-spacing:1px;color:var(--dim);margin-bottom:5px;display:flex;gap:10px}
+.we-meta .role{color:var(--blue);font-weight:500}
+.we-text{font-size:12px;color:var(--text);line-height:1.6}
+.wiki-form{display:flex;flex-direction:column;gap:7px}
+.wiki-ta{background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:12px;padding:10px 12px;resize:vertical;min-height:70px;outline:none;transition:border-color .15s}
+.wiki-ta:focus{border-color:var(--gold)}
+.wiki-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.wiki-input{background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:11px;padding:6px 9px;outline:none}
+.wiki-input:focus{border-color:var(--gold)}
+#wiki-msg{font-size:10px;color:var(--muted)}
+
+/* SHARE block in detail */
+.share-heading{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--gold-bdr);padding-bottom:7px;margin:28px 0 12px;font-weight:500}
+.share-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.share-input{background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:11px;padding:6px 9px;outline:none}
+.share-input:focus{border-color:var(--gold)}
+#share-result{display:none;margin-top:8px;padding:10px 14px;background:var(--gold-bg);border:1px solid var(--gold-bdr);font-size:11px;color:var(--gold);word-break:break-all}
+#share-result.on{display:block}
+.copy-btn{font-size:9px;letter-spacing:1px;color:var(--muted);cursor:pointer;margin-left:8px;transition:color .15s}
+.copy-btn:hover{color:var(--gold)}
+
+/* ─── EXPORT MODAL ─── */
+#export-modal{display:none;position:fixed;inset:0;z-index:500;background:rgba(26,24,20,.5);align-items:center;justify-content:center}
+#export-modal.on{display:flex}
+.export-box{background:var(--surface);border:2px solid var(--text);padding:32px;max-width:520px;width:90%;max-height:80vh;overflow-y:auto}
+.export-title{font-family:'Bebas Neue',cursive;font-size:24px;letter-spacing:4px;color:var(--text);margin-bottom:6px}
+.export-sub{font-size:10px;color:var(--muted);margin-bottom:20px}
+.export-list{display:flex;flex-direction:column;gap:6px;margin-bottom:20px;max-height:300px;overflow-y:auto}
+.export-item{padding:9px 12px;background:var(--bg);border:1px solid var(--border);font-size:11px;color:var(--text);display:flex;align-items:center;gap:8px}
+.export-item strong{font-family:'Playfair Display',serif;font-size:13px;font-weight:400}
+.export-format{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.fmt-btn{padding:8px 16px;border:1px solid var(--border2);color:var(--text);cursor:pointer;font-size:10px;letter-spacing:2px;text-transform:uppercase;background:var(--surface);transition:all .15s;font-family:'IBM Plex Mono',monospace}
+.fmt-btn:hover,.fmt-btn.on{background:var(--text);color:var(--surface);border-color:var(--text)}
+.export-actions{display:flex;gap:8px}
+.modal-close{position:absolute;top:16px;right:20px;font-size:18px;cursor:pointer;color:var(--muted);transition:color .15s;background:none;border:none}
+.modal-close:hover{color:var(--text)}
+
+/* ─── TICKER ─── */
+.ticker{background:var(--text);height:28px;display:flex;align-items:center;overflow:hidden;position:fixed;bottom:0;left:0;right:0;z-index:100}
+.ticker-lbl{background:var(--gold);color:var(--surface);height:100%;display:flex;align-items:center;padding:0 16px;font-size:8px;letter-spacing:3px;text-transform:uppercase;font-weight:500;flex-shrink:0}
+.ticker-scroll{display:flex;white-space:nowrap;animation:ticker 80s linear infinite;padding-left:40px}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ticker-item{font-size:10px;letter-spacing:1.5px;color:rgba(245,243,239,.72);padding-right:52px;display:flex;align-items:center;gap:10px;text-decoration:none}
+.ticker-item::before{content:'·';color:var(--gold);font-size:16px}
+.ticker-link{color:#fff}
+.ticker-link:hover{color:#f0c95a}
+.ticker-item.ticker-city{background:none;border:none;font-family:'IBM Plex Mono',monospace;cursor:pointer}
+.ticker-city{color:#f0c95a}
+.ticker-city::before{content:'●';font-size:9px;color:#b83225;animation:pulse 1.2s ease-in-out infinite}
+
+/* ─── TOAST ─── */
+#toasts{position:fixed;top:70px;right:20px;z-index:500;display:flex;flex-direction:column;gap:7px;pointer-events:none}
+.toast{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--red);padding:11px 15px;max-width:300px;box-shadow:0 4px 20px rgba(0,0,0,.1);pointer-events:all;animation:toast-in .3s ease}
+.toast.comp{border-left-color:var(--purple)}
+@keyframes toast-in{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+.toast-type{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--red);font-weight:500;margin-bottom:3px}
+.toast.comp .toast-type{color:var(--purple)}
+.toast-text{font-size:11px;color:var(--text);line-height:1.4}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1100px){.app{grid-template-columns:220px minmax(0,1fr)}.right-col{display:none}.logo{letter-spacing:4px}.sbc{padding:11px}}
+@media(max-width:760px){
+  header{height:auto;min-height:58px;padding:10px 14px;gap:10px;flex-wrap:wrap}
+  .brand-wrap{flex-wrap:wrap;gap:6px 9px;min-width:100%}
+  .logo{font-size:23px;letter-spacing:4px}
+  .brand-tagline{font-size:8px;letter-spacing:1.5px}
+  .live-tag{margin-left:0}.vip-badge{padding:4px 8px}
+  nav{position:sticky;top:58px;padding:0 12px}
+  #sel-bar{top:99px;padding:9px 12px;align-items:flex-start}.sel-actions{width:100%;margin-left:0;flex-wrap:wrap}
+  .app{grid-template-columns:1fr;min-height:calc(100vh - 99px)}
+  .left-col{display:none}
+  .stat-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .search-bar{padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:8px}
+  .search-input{grid-column:1 / -1;min-width:0}
+  .filters{padding:8px 12px;gap:6px}
+  #feed{padding:0 12px 74px}
+  .article{grid-template-columns:18px minmax(0,1fr);padding:13px 12px;margin-top:9px}
+  .art-title{font-size:17px}.art-excerpt{-webkit-line-clamp:3}
+  .art-foot{align-items:flex-start}.art-heat{margin-left:0}.art-share-row{width:100%;justify-content:flex-start;margin-left:0;margin-top:4px}
+  .det-topbar{height:auto;min-height:58px;padding:10px 14px;gap:10px;flex-wrap:wrap}
+  .det-topbar-sep{display:none}.det-body{padding:24px 16px 80px}.det-title{font-size:26px;line-height:1.25}.det-action-row{align-items:flex-start}.share-sep{display:none}
+  .export-box{padding:24px 18px}.export-actions{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="brand-wrap">
+    <div class="logo"><div class="pip"></div>NOCTURNE INTEL</div>
+    <span class="brand-version">v7.1</span>
+    <span class="brand-tagline">by Night Intel · Behind the night</span>
+  </div>
+  <div class="hsep"></div>
+  <div class="live-tag"><div class="live-dot"></div>LIVE</div>
+  <div id="clock"></div>
+  <div class="vip-badge">OWNER</div>
+</header>
+
+<!-- SUBNAV -->
+<nav>
+  <div class="ntab on"  onclick="setTab(this,'')">All</div>
+  <div class="ntab" onclick="setTab(this,'nightlife')">Nightlife</div>
+  <div class="ntab" onclick="setTab(this,'tech')">Tech</div>
+  <div class="ntab" onclick="setTab(this,'luxury')">Luxury</div>
+  <div class="ntab" onclick="setTab(this,'music')">Music</div>
+  <div class="ntab" onclick="setTab(this,'culture')">Culture</div>
+  <div class="ntab" onclick="setTab(this,'biz')">Business</div>
+</nav>
+
+<!-- SELECTION BAR -->
+<div id="sel-bar">
+  <span class="sel-count" id="sel-count">0 selected articles</span>
+  <div class="sel-actions">
+    <button class="sel-btn" onclick="exportSelected()">📄 Export selection</button>
+    <button class="sel-btn" onclick="shareSelected()">🔗 Share selection</button>
+    <button class="sel-btn danger" onclick="clearSelection()">✕ Clear all</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="app">
+
+  <!-- LEFT -->
+  <aside class="left-col">
+    <div>
+      <div class="sec-title">Trend Radar</div>
+      <div class="trend-list">
+        <div class="trend-item" onclick="trendFilter('immersive')"><div class="trend-row"><span class="trend-name">Immersive Venues</span><span class="trend-pct">94</span></div><div class="trend-track"><div class="trend-fill" id="tf1" style="width:0"></div></div></div>
+        <div class="trend-item" onclick="trendFilter('AI')"><div class="trend-row"><span class="trend-name">AI × Nightlife</span><span class="trend-pct">87</span></div><div class="trend-track"><div class="trend-fill blue" id="tf2" style="width:0"></div></div></div>
+        <div class="trend-item" onclick="trendFilter('sober')"><div class="trend-row"><span class="trend-name">Sober Economy</span><span class="trend-pct">82</span></div><div class="trend-track"><div class="trend-fill" id="tf3" style="width:0"></div></div></div>
+        <div class="trend-item" onclick="trendFilter('biometric')"><div class="trend-row"><span class="trend-name">Biometric VIP</span><span class="trend-pct">76</span></div><div class="trend-track"><div class="trend-fill blue" id="tf4" style="width:0"></div></div></div>
+        <div class="trend-item" onclick="trendFilter('hotel')"><div class="trend-row"><span class="trend-name">Hotel × Club</span><span class="trend-pct">71</span></div><div class="trend-track"><div class="trend-fill" id="tf5" style="width:0"></div></div></div>
+        <div class="trend-item" onclick="trendFilter('pricing')"><div class="trend-row"><span class="trend-name">Dynamic Pricing</span><span class="trend-pct">68</span></div><div class="trend-track"><div class="trend-fill blue" id="tf6" style="width:0"></div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-title">Active sources — <span style="color:var(--gold)">40 feeds</span></div>
+      <div class="src-list">
+        <div class="src-item"><div class="src-dot" style="background:var(--c-nightlife)"></div>Resident Advisor<span class="src-ok">✓</span></div>
+        <div class="src-item"><div class="src-dot" style="background:var(--c-nightlife)"></div>Mixmag<span class="src-ok">✓</span></div>
+        <div class="src-item"><div class="src-dot" style="background:var(--c-nightlife)"></div>DJ Mag<span class="src-ok">✓</span></div>
+        <div class="src-item"><div class="src-dot" style="background:var(--c-nightlife)"></div>Crack Magazine<span class="src-ok">✓</span></div>
+        <div class="src-item"><div class="src-dot" style="background:var(--c-tech)"></div>Wired<span class="src-ok">✓</span></div>
+        <div class="src-item"><div class="src-dot" style="background:var(--c-tech)"></div>TechCrunch<span class="src-ok">✓</span></div>
+        <div class="src-item"><div class="src-dot" style="background:var(--c-luxury)"></div>Robb Report<span class="src-ok">✓</span></div>
+        <div class="src-item"><div class="src-dot" style="background:var(--c-luxury)"></div>Wallpaper*<span class="src-ok">✓</span></div>
+        <div class="src-item"><div class="src-dot" style="background:var(--c-music)"></div>Pitchfork<span class="src-ok">✓</span></div>
+        <div class="src-item"><div class="src-dot" style="background:var(--c-biz)"></div>Skift<span class="src-ok">✓</span></div>
+      </div>
+    </div>
+    <div>
+      <button class="scr-btn" id="scr-btn" onclick="scrape()">↻ Refresh All Feeds</button>
+      <div id="scr-msg"></div>
+    </div>
+  </aside>
+
+  <!-- CENTER -->
+  <main class="center-col">
+    <div class="stat-bar">
+      <div class="sbc"><div class="sbc-val gold" id="sc-total">—</div><div class="sbc-lbl">Displayed signals</div><div class="sbc-sub" id="sc-time">—</div></div>
+      <div class="sbc"><div class="sbc-val red"  id="sc-now">—</div><div class="sbc-lbl">NOW alerts</div><div class="sbc-sub">heat >= 90</div></div>
+      <div class="sbc"><div class="sbc-val" style="color:var(--purple)" id="sc-comp">—</div><div class="sbc-lbl">Competitors</div><div class="sbc-sub">detected hits</div></div>
+      <div class="sbc"><div class="sbc-val gold">40</div><div class="sbc-lbl">RSS sources</div><div class="sbc-sub">all active</div></div>
+    </div>
+
+    <div class="search-bar">
+      <input class="search-input" id="q" placeholder="Search signals, cities, DJs, trends..." oninput="debouncedRender()">
+      <select class="sort-sel" id="sort-sel" onchange="render()">
+        <option value="heat">By heat score</option>
+        <option value="date">Newest</option>
+      </select>
+      <button class="go-btn" onclick="render()">Go</button>
+    </div>
+
+    <div class="filters">
+      <div class="chip on"  onclick="chip(this,'')">All</div>
+      <div class="chip" onclick="chip(this,'Ibiza')">Ibiza</div>
+      <div class="chip" onclick="chip(this,'Berlin')">Berlin</div>
+      <div class="chip" onclick="chip(this,'Dubai')">Dubai</div>
+      <div class="chip" onclick="chip(this,'Paris')">Paris</div>
+      <div class="chip" onclick="chip(this,'VIP')">VIP</div>
+      <div class="chip" onclick="chip(this,'AI')">AI</div>
+      <div class="chip" onclick="chip(this,'innovation')">Innovation</div>
+      <div class="chip comp" onclick="chipComp(this)">⚡ Competitors</div>
+    </div>
+
+    <div id="feed">
+      <div class="loading"><div class="spinner"></div><div class="load-text">Connecting live sources...</div></div>
+    </div>
+  </main>
+
+  <!-- RIGHT -->
+  <aside class="right-col">
+    <div class="rsec">
+      <div class="rsec-title">Intel Signals <span>SPONSORED READY</span></div>
+      <div class="intel-frame">
+        <div class="sig-list">
+          <div class="sig red"><div class="sig-type">Disruption</div><div class="sig-text">Face-pay Fabric London — queues −73%.</div><div class="sig-from">London · 2h ago</div></div>
+          <div class="sig"><div class="sig-type">VIP Signal</div><div class="sig-text">Dubai table min. CHF 8,000 in Q1 2026.</div><div class="sig-from">Dubai · 5h ago</div></div>
+          <div class="sig blue"><div class="sig-type">Tech Move</div><div class="sig-text">AI DJs read crowd biometrics and BPM in real time.</div><div class="sig-from">Berlin · 8h ago</div></div>
+          <div class="sig"><div class="sig-type">Trend Shift</div><div class="sig-text">Sober NYC $400M — adaptogens dominate.</div><div class="sig-from">NYC · 12h ago</div></div>
+        </div>
+        <div class="ad-slot">
+          <div class="ad-label">Future ad slot</div>
+          <div class="ad-copy">Reserved placement for a partner, venue, sponsor, or premium nightlife campaign.</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ─── DETAIL PANEL ─── -->
+<div id="detail">
+  <div class="det-topbar">
+    <button class="det-back-btn" onclick="closeDetail()">← Back to feed</button>
+    <span class="det-topbar-source" id="d-source"></span>
+    <div class="det-topbar-sep"></div>
+    <span class="det-heat" id="d-heat"></span>
+    <span class="det-urgency badge" id="d-urgency-badge"></span>
+  </div>
+  <div class="det-body">
+    <div id="d-title" class="det-title"></div>
+    <div class="det-meta" id="d-meta"></div>
+    <div id="d-relevance" class="det-relevance"></div>
+    <div id="d-excerpt" class="det-excerpt"></div>
+    <div id="d-comp" class="det-comp"></div>
+
+    <!-- ACTIONS -->
+    <div class="det-action-row">
+      <a id="d-link" class="det-read-btn" target="_blank" rel="noopener">Read article ↗</a>
+      <div class="share-sep"></div>
+      <span class="social-label">Share:</span>
+      <a id="share-tw" class="social-btn tw" target="_blank" rel="noopener">𝕏 Twitter</a>
+      <a id="share-li" class="social-btn li" target="_blank" rel="noopener">in LinkedIn</a>
+      <a id="share-wa" class="social-btn wa" target="_blank" rel="noopener">WhatsApp</a>
+      <a id="share-mail" class="social-btn mail" target="_blank" rel="noopener">✉ Email</a>
+      <button class="copy-link-btn" onclick="copyArticleLink()">🔗 Copy link</button>
+    </div>
+
+    <div class="det-divider"></div>
+
+    <!-- WIKI -->
+    <div class="wiki-heading">Wiki — Operator notes</div>
+    <div id="wiki-entries"></div>
+    <div class="wiki-form">
+      <textarea class="wiki-ta" id="wi" placeholder="Strategic note, insight, next action..."></textarea>
+      <div class="wiki-actions">
+        <input class="wiki-input" id="wauth" placeholder="Author" value="Owner" style="width:110px">
+        <select class="wiki-input" id="wrole">
+          <option>Owner</option><option>Manager</option><option>Booker</option><option>Marketing</option>
+        </select>
+        <button class="go-btn" onclick="saveWiki()">Save</button>
+        <span id="wiki-msg"></span>
+      </div>
+    </div>
+
+    <div class="det-divider"></div>
+
+    <!-- TIMED SHARE -->
+    <div class="share-heading">Timed share</div>
+    <div class="share-row">
+      <input class="share-input" id="s-days" type="number" value="7" min="1" max="30" style="width:55px">
+      <span style="font-size:11px;color:var(--muted)">days</span>
+      <input class="share-input" id="s-label" placeholder="Label e.g. For investors" style="width:200px">
+      <button class="go-btn" onclick="makeShare()">Generate link</button>
+    </div>
+    <div id="share-result"><span id="share-url"></span><span class="copy-btn" onclick="copyShare()">copy</span></div>
+
+    <div class="det-divider"></div>
+
+    <!-- PDF -->
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="go-btn outline" onclick="exportPDF(7)">Export PDF 7d</button>
+      <button class="go-btn outline" onclick="exportPDF(30)">Export PDF 30d</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── EXPORT MODAL ─── -->
+<div id="export-modal" onclick="closeExportIfBg(event)">
+  <div class="export-box" style="position:relative">
+    <button class="modal-close" onclick="closeExport()">✕</button>
+    <div class="export-title">EXPORT SELECTION</div>
+    <div class="export-sub" id="export-sub"></div>
+    <div class="export-list" id="export-list"></div>
+    <div class="export-format">
+      <div class="fmt-btn on" onclick="setFmt(this,'pdf')">PDF</div>
+      <div class="fmt-btn" onclick="setFmt(this,'txt')">TXT</div>
+      <div class="fmt-btn" onclick="setFmt(this,'csv')">CSV</div>
+      <div class="fmt-btn" onclick="setFmt(this,'md')">Markdown</div>
+      <div class="fmt-btn" onclick="setFmt(this,'json')">JSON</div>
+    </div>
+    <div class="export-actions">
+      <button class="go-btn" onclick="doExport()">Download</button>
+      <button class="go-btn" onclick="shareSelectionLink()">🔗 Share selection</button>
+      <button class="go-btn outline" onclick="closeExport()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-lbl">LIVE</div>
+  <div class="ticker-scroll" id="ticker-scroll"></div>
+</div>
+
+<!-- TOASTS -->
+<div id="toasts"></div>
+
+<script>
+const API = 'http://localhost:5050';
+// Universal CORS proxy — works from file:// and any browser
+const PROXY = 'https://api.allorigins.win/get?url=';
+
+const CAT_COLORS = {nightlife:'#8b6914',music:'#b83225',culture:'#6b3fa0',tech:'#1a4a7a',luxury:'#5d4e37',biz:'#1a6b3c'};
+const CAT_BG     = {nightlife:'#fdf6e3',music:'#fdf0ee',culture:'#f5eeff',tech:'#eef3fa',luxury:'#f5f0e8',biz:'#eef7f2'};
+const ART_THEMES = [
+  {accent:'#d7263d', bg:'#fff1f3', border:'#f0a3ad'},
+  {accent:'#0057b8', bg:'#eef5ff', border:'#9cc4f5'},
+  {accent:'#008f5a', bg:'#ecfff6', border:'#8ddbb9'},
+  {accent:'#f28c28', bg:'#fff4e7', border:'#f5c08b'},
+  {accent:'#7b2cbf', bg:'#f7efff', border:'#c9a4ee'},
+  {accent:'#008c9e', bg:'#ecfbfd', border:'#8ed8e1'},
+  {accent:'#c1127a', bg:'#fff0f8', border:'#ee9cca'},
+  {accent:'#59656f', bg:'#f1f5f7', border:'#aeb9c2'},
+  {accent:'#2f80ed', bg:'#eef6ff', border:'#9bc6ff'},
+  {accent:'#b08900', bg:'#fff9e6', border:'#e5c85a'},
+];
+
+let curCat = '', compFilter = false;
+let allArticles = [];
+let selected = new Set();
+let currentItems = [];
+let curArticle = null;
+let expandedId = null;
+let exportFmt = 'pdf';
+let loadFeedPromise = null;
+let sseRetryTimer = null;
+
+const FEEDS = [
+  {name:'Resident Advisor',    url:'https://ra.co/xml/rss.xml',                      cat:'nightlife'},
+  {name:'Mixmag',              url:'https://mixmag.net/rss.xml',                      cat:'nightlife'},
+  {name:'DJ Mag',              url:'https://djmag.com/rss.xml',                       cat:'nightlife'},
+  {name:'Crack Magazine',      url:'https://crackmagazine.net/feed',                  cat:'nightlife'},
+  {name:'XLR8R',               url:'https://xlr8r.com/feed',                          cat:'nightlife'},
+  {name:'Nocturnal Times',     url:'https://thenocturnaltimes.com/feed',              cat:'nightlife'},
+  {name:'Pitchfork',           url:'https://pitchfork.com/rss/news/feed/rss',         cat:'music'},
+  {name:'NME',                 url:'https://www.nme.com/feed',                        cat:'music'},
+  {name:'Hypebeast',           url:'https://hypebeast.com/feed',                      cat:'music'},
+  {name:'Wired',               url:'https://www.wired.com/feed/rss',                  cat:'tech'},
+  {name:'TechCrunch',          url:'https://techcrunch.com/feed',                     cat:'tech'},
+  {name:'The Verge',           url:'https://www.theverge.com/rss/index.xml',          cat:'tech'},
+  {name:'Fast Company',        url:'https://www.fastcompany.com/latest/rss',           cat:'tech'},
+  {name:'Dezeen',              url:'https://feeds.feedburner.com/dezeen',              cat:'luxury'},
+  {name:'Wallpaper*',          url:'https://www.wallpaper.com/feed/rss',              cat:'luxury'},
+  {name:'Robb Report',         url:'https://robbreport.com/feed',                     cat:'luxury'},
+  {name:'Skift',               url:'https://skift.com/feed/',                         cat:'biz'},
+  {name:'Eater',               url:'https://www.eater.com/rss/index.xml',             cat:'biz'},
+  {name:'Hospitality Net',     url:'https://www.hospitalitynet.org/rss/news.xml',     cat:'biz'},
+  {name:'Nightclub & Bar',     url:'https://www.nightclub.com/feed',                  cat:'biz'},
+];
+
+// ── DEMO DATA — URLs point to the exact article or source
+const DEMO_ARTICLES = [
+  {id:'d1',source:'Resident Advisor',category:'nightlife',title:'Berghain launches private members app to regulate access',url:'https://ra.co/features',excerpt:'The Berlin club is testing a digital waitlist for regulars. The goal: reduce queues while preserving its legendary door selectivity.',tags:['Berlin','App','Access'],heat_score:94,urgency:'NOW',city:'berlin',competitor_hit:['berghain'],ingested_at:new Date(Date.now()-7200000).toISOString(),wiki_history:[]},
+  {id:'d2',source:'Mixmag',category:'nightlife',title:'Ibiza 2026: Ushuaia goes 100% cashless with blockchain payments',url:'https://mixmag.net/features',excerpt:'The 2026 season opens with a payments shift. Ushuaia is rolling out a blockchain system for instant settlement and full VIP spend traceability.',tags:['Ibiza','Cashless','VIP'],heat_score:91,urgency:'NOW',city:'ibiza',competitor_hit:['ushuaia'],ingested_at:new Date(Date.now()-3600000).toISOString(),wiki_history:[]},
+  {id:'d3',source:'Wired',category:'tech',title:'AI DJs Are Reading the Crowd\'s Biometrics in Real Time',url:'https://www.wired.com/category/artificial-intelligence/',excerpt:'Startups in Berlin and Amsterdam are deploying AI that analyzes movement density, ambient sound and heart-rate data to adjust BPM in real time.',tags:['AI','Berlin','Innovation'],heat_score:88,urgency:'TODAY',city:'berlin',competitor_hit:[],ingested_at:new Date(Date.now()-10800000).toISOString(),wiki_history:[]},
+  {id:'d4',source:'Robb Report',category:'luxury',title:'Dubai Nightlife: VIP Table Minimums Surpass CHF 8,000 in Q1 2026',url:'https://robbreport.com/lifestyle/',excerpt:'Competition between premium Dubai venues is pushing minimum spends higher. Operators justify the pricing with highly personalized service and exclusive lineups.',tags:['Dubai','VIP','Pricing'],heat_score:86,urgency:'TODAY',city:'dubai',competitor_hit:[],ingested_at:new Date(Date.now()-18000000).toISOString(),wiki_history:[]},
+  {id:'d5',source:'Fast Company',category:'biz',title:'Sober Nightlife Hits $400M in NYC as Adaptogen Bars Lead the Way',url:'https://www.fastcompany.com/latest/rss',excerpt:'The sober-curious movement is reshaping nightlife revenue. Adaptogen bars attract premium guests willing to spend $45 on alcohol-free cocktails from top mixologists.',tags:['Sober','NYC','Revenue'],heat_score:83,urgency:'TODAY',city:'new york',competitor_hit:[],ingested_at:new Date(Date.now()-21600000).toISOString(),wiki_history:[]},
+  {id:'d6',source:'Dezeen',category:'luxury',title:'Architecture studios are turning clubs into sensory cathedrals',url:'https://feeds.feedburner.com/dezeen',excerpt:'Generic LEDs are out. Premium venues are investing in custom acoustics, scent systems synchronized to BPM and lighting designed like a musical score.',tags:['Design','Architecture','Immersive'],heat_score:79,urgency:'WEEK',city:null,competitor_hit:[],ingested_at:new Date(Date.now()-25200000).toISOString(),wiki_history:[]},
+  {id:'d7',source:'Hospitality Net',category:'biz',title:'Dynamic Pricing in Nightlife Raises Revenue Per Head by 41%',url:'https://www.hospitalitynet.org/rss/news.xml',excerpt:'Clubs using dynamic pricing for admissions and tables report significant revenue-per-head gains. The algorithm adjusts in real time to demand.',tags:['Pricing','Revenue','Strategy'],heat_score:76,urgency:'WEEK',city:null,competitor_hit:[],ingested_at:new Date(Date.now()-28800000).toISOString(),wiki_history:[]},
+  {id:'d8',source:'Crack Magazine',category:'nightlife',title:'Berlin underground 2026: small clubs redefine the techno experience',url:'https://crackmagazine.net/article/',excerpt:"As Berghain becomes an institution and Tresor a museum, a new wave of venues - 200 people max, no Instagram, cash only - is writing techno's next chapter.",tags:['Berlin','Techno','Underground'],heat_score:73,urgency:'WEEK',city:'berlin',competitor_hit:['berghain','tresor'],ingested_at:new Date(Date.now()-32400000).toISOString(),wiki_history:[]},
+  {id:'d9',source:'Skift',category:'biz',title:'Hotel-Club Hybrids: W, Mondrian and Mama Shelter Absorb Nightlife',url:'https://skift.com/news/',excerpt:'Lifestyle hotels are turning rooftops and lobbies into full nightlife destinations. The convergence creates new revenue streams and retains international guests.',tags:['Hotel','Hybrid','Strategy'],heat_score:70,urgency:'WEEK',city:null,competitor_hit:[],ingested_at:new Date(Date.now()-36000000).toISOString(),wiki_history:[]},
+  {id:'d10',source:'TechCrunch',category:'tech',title:'Fabric London deploys face-pay biometrics, cutting queue time 73%',url:'https://techcrunch.com/category/artificial-intelligence/',excerpt:'Face recognition paired with mobile payment has transformed entry at the London club. VIP members now pass through in under eight seconds.',tags:['London','Biometrics','Tech'],heat_score:68,urgency:'WEEK',city:'london',competitor_hit:['fabric'],ingested_at:new Date(Date.now()-43200000).toISOString(),wiki_history:[]},
+  {id:'d11',source:'NME',category:'music',title:'Seoul\'s Burning Festival crosses 50,000 - Asia\'s new nightlife record',url:'https://www.nme.com/news/music',excerpt:"The 2026 edition of Burning Festival in Seoul confirms Asia's rise as a major global club-culture hub. Lineups mix local artists with European headliners.",tags:['Seoul','Festival','Asia'],heat_score:65,urgency:'WEEK',city:'seoul',competitor_hit:[],ingested_at:new Date(Date.now()-50400000).toISOString(),wiki_history:[]},
+  {id:'d12',source:'Wallpaper*',category:'luxury',title:'HOLOPLOT spatial audio now in 30 premium venues worldwide',url:'https://www.wallpaper.com/design-interiors',excerpt:'Beam-steering audio lets each zone of a club have its own soundscape. Operators report a measurable increase in time spent inside the venue.',tags:['Audio','Spatial','Innovation'],heat_score:62,urgency:'WEEK',city:null,competitor_hit:[],ingested_at:new Date(Date.now()-57600000).toISOString(),wiki_history:[]},
+  {id:'d13',source:'Pitchfork',category:'music',title:'Long-term residencies are transforming the club booking model',url:'https://pitchfork.com/features/',excerpt:'Clubs betting on three- to six-month artist residencies are seeing stronger audience loyalty and lower production costs than one-off bookings.',tags:['Booking','Residency','Business'],heat_score:59,urgency:'WEEK',city:null,competitor_hit:[],ingested_at:new Date(Date.now()-64800000).toISOString(),wiki_history:[]},
+  {id:'d14',source:'Hypebeast',category:'music',title:'Exclusive midnight merch drops create new club economy',url:'https://hypebeast.com/tags/music',excerpt:'Venues are partnering with streetwear brands on limited drops reserved for guests in the room that night. A Travis Scott x Paris club capsule sold out in 12 minutes.',tags:['Merch','Fashion','Revenue'],heat_score:56,urgency:'WEEK',city:'paris',competitor_hit:[],ingested_at:new Date(Date.now()-72000000).toISOString(),wiki_history:[]},
+  {id:'d15',source:'XLR8R',category:'nightlife',title:'Tokyo\'s Womb deploys full-AI lighting system synchronized to the mix',url:'https://xlr8r.com/news/',excerpt:'The legendary Shibuya club invested in a system that analyzes the audio spectrum in real time to orchestrate 847 independent fixtures. Early visitors call it hypnotic.',tags:['Tokyo','AI','Lighting'],heat_score:53,urgency:'WEEK',city:'tokyo',competitor_hit:[],ingested_at:new Date(Date.now()-79200000).toISOString(),wiki_history:[]},
+];
+
+const NIGHTLIFE_KW = ['club','nightclub','rave','techno','dj','festival','ibiza','berlin','dance','electronic','venue','vip','table','lineup','booking','bar','nightlife','disco','house','trance','edm','concert','gig'];
+const COMPETITORS  = ['fabric','berghain','tresor','ushuaia','amnesia','pacha','rex club','shelter','output','dc10','circoloco','egg london','womb','corsica','village underground'];
+const CITIES       = ['berlin','ibiza','london','paris','miami','tokyo','dubai','new york','nyc','amsterdam','barcelona','seoul','los angeles','las vegas','prague','budapest','rome','milan','singapore'];
+
+// ── CLOCK
+setInterval(()=>{ document.getElementById('clock').textContent = new Date().toLocaleTimeString('en-GB',{hour12:false})+' CET'; },1000);
+
+// ── TREND BARS
+setTimeout(()=>{ [94,87,82,76,71,68].forEach((v,i)=>{ const e=document.getElementById('tf'+(i+1)); if(e) e.style.width=v+'%'; }); },600);
+
+// ── DEBOUNCE
+function deb(fn,ms){let t;return()=>{clearTimeout(t);t=setTimeout(fn,ms);};}
+
+// ── TABS
+function setTab(el,cat){
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  curCat=cat; compFilter=false;
+  document.getElementById('q').value='';
+  render();
+}
+
+// ── CHIPS
+function chip(el,kw){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  compFilter=false;
+  document.getElementById('q').value=kw;
+  render();
+}
+function chipComp(el){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  compFilter=true;
+  document.getElementById('q').value='';
+  render();
+}
+function trendFilter(keyword){
+  compFilter=false;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  document.getElementById('q').value=keyword;
+  render();
+}
+function cityFilter(city){
+  compFilter=false;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  document.getElementById('q').value=city;
+  render();
+}
+
+// ── RSS helpers
+function safe(value){
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  }[ch]));
+}
+function safeAttr(value){ return safe(value).replace(/`/g,'&#96;'); }
+function getArticleUrl(article){ return article?.url || '#'; }
+function stripHtml(h){ return String(h||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim(); }
+function writeClipboard(text, successMessage='Link copied'){
+  if(navigator.clipboard?.writeText){
+    return navigator.clipboard.writeText(text).then(()=>showToast('info',successMessage)).catch(()=>fallbackCopy(text,successMessage));
+  }
+  return fallbackCopy(text,successMessage);
+}
+function fallbackCopy(text, successMessage){
+  const area=document.createElement('textarea');
+  area.value=text;
+  area.setAttribute('readonly','');
+  area.style.position='fixed';
+  area.style.opacity='0';
+  document.body.appendChild(area);
+  area.select();
+  try{ document.execCommand('copy'); showToast('info',successMessage); }
+  catch(e){ showToast('info','Copy failed'); }
+  area.remove();
+}
+const debouncedRender = deb(render,350);
+
+function scoreHeat(title,desc,cat){
+  const t=((title||'')+(desc||'')).toLowerCase();
+  let s=40;
+  if(cat==='nightlife')s+=25;
+  if(cat==='luxury')s+=10;
+  NIGHTLIFE_KW.forEach(k=>{if(t.includes(k))s+=3;});
+  if(t.includes('vip')||t.includes('table'))s+=8;
+  if(t.includes('close')||t.includes('scandal')||t.includes('ban')||t.includes('fine'))s+=15;
+  if(t.includes('innovat')||t.includes('launch')||t.includes('new ')||t.includes('first'))s+=6;
+  if(t.includes('exclusive')||t.includes('luxury')||t.includes('premium'))s+=5;
+  return Math.min(99,Math.max(10,s));
+}
+
+function detectCity(t){ const tx=t.toLowerCase(); return CITIES.find(c=>tx.includes(c))||null; }
+function detectComp(t){ const tx=t.toLowerCase(); return COMPETITORS.filter(c=>tx.includes(c)); }
+
+// Parse raw RSS XML into articles
+function parseRSS(xml, feed){
+  try{
+    const doc = new DOMParser().parseFromString(xml,'text/xml');
+    const items = Array.from(doc.querySelectorAll('item')).slice(0,12);
+    return items.map((item,idx)=>{
+      const title   = item.querySelector('title')?.textContent||'—';
+      const link    = item.querySelector('link')?.textContent||
+                      item.querySelector('guid')?.textContent||'';
+      const desc    = item.querySelector('description')?.textContent||'';
+      const pubDate = item.querySelector('pubDate')?.textContent||new Date().toISOString();
+      // Tags from RSS categories, deduplicated
+      const rawTags = Array.from(item.querySelectorAll('category'))
+        .map(c=>c.textContent.trim()).filter(Boolean);
+      const tags = [...new Set(rawTags)].slice(0,4);
+      return {
+        id: feed.name+'-'+idx,
+        source: feed.name, category: feed.cat,
+        title, url: link,
+        excerpt: stripHtml(desc).slice(0,300), tags,
+        heat_score: scoreHeat(title,desc,feed.cat),
+        urgency:'WEEK',
+        city: detectCity(title+' '+desc),
+        competitor_hit: detectComp(title+' '+desc),
+        ingested_at: pubDate,
+        wiki_notes:null, wiki_history:[],
+      };
+    });
+  }catch(e){return [];}
+}
+
+// Fetch via allorigins — works from file:// without backend
+async function fetchFeed(feed){
+  try{
+    const url = PROXY + encodeURIComponent(feed.url);
+    const r   = await fetch(url, {signal: AbortSignal.timeout(9000)});
+    const d   = await r.json();
+    if(!d.contents) return [];
+    return parseRSS(d.contents, feed);
+  }catch(e){return [];}
+}
+
+// ── LOAD FEED — instant demo data + live RSS in the background
+async function loadFeed(){
+  if(loadFeedPromise) return loadFeedPromise;
+  loadFeedPromise = (async()=>{
+  // 1. Show demo data immediately — no waiting
+  allArticles = [...DEMO_ARTICLES];
+  selected.clear();
+  updateSelBar();
+  render();
+
+  // 2. Try the Python backend silently
+  try{
+    const r = await fetch(`${API}/api/signals?limit=80&sort=heat`,{signal:AbortSignal.timeout(3000)});
+    const data = await r.json();
+    if(data && data.length>0){ allArticles=data; render(); updateStats(); return; }
+  }catch(e){}
+
+  // 3. Fetch live RSS in parallel — enrich demo data
+  const results = await Promise.allSettled(FEEDS.map(fetchFeed));
+  const live    = results.flatMap(r=>r.status==='fulfilled'?r.value:[]);
+  if(live.length>0){
+    const seen     = new Set(live.map(a=>a.title.slice(0,40)));
+    const demoOnly = DEMO_ARTICLES.filter(d=>!seen.has(d.title.slice(0,40)));
+    allArticles    = [...live,...demoOnly].sort((a,b)=>b.heat_score-a.heat_score);
+    render();
+  }
+  })().finally(()=>{ loadFeedPromise=null; });
+  return loadFeedPromise;
+}
+
+// ── RENDER
+function render(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const sort=document.getElementById('sort-sel').value;
+
+  let items=[...allArticles];
+  if(curCat) items=items.filter(d=>d.category===curCat);
+  if(compFilter) items=items.filter(d=>d.competitor_hit&&d.competitor_hit.length>0);
+  if(q) items=items.filter(d=>
+    (d.title||'').toLowerCase().includes(q)||
+    (d.excerpt||'').toLowerCase().includes(q)||
+    (d.source||'').toLowerCase().includes(q)||
+    (d.city||'').toLowerCase().includes(q)||
+    (d.tags||[]).some(t=>t.toLowerCase().includes(q))
+  );
+  if(sort==='date') items.sort((a,b)=>new Date(b.ingested_at)-new Date(a.ingested_at));
+  else items.sort((a,b)=>b.heat_score-a.heat_score);
+
+  currentItems=items.slice(0,60);
+
+  document.getElementById('sc-total').textContent=currentItems.length;
+  document.getElementById('sc-now').textContent=currentItems.filter(d=>(d.heat_score||0)>=90).length;
+  document.getElementById('sc-comp').textContent=currentItems.filter(d=>d.competitor_hit&&d.competitor_hit.length).length;
+  document.getElementById('sc-time').textContent=new Date().toLocaleTimeString('en-GB',{hour12:false});
+
+  const feed=document.getElementById('feed');
+  if(!currentItems.length){feed.innerHTML='<div class="empty-state">No signal for this search.</div>';return;}
+  if(expandedId && !currentItems.some(item=>item.id===expandedId)) expandedId=null;
+
+  feed.innerHTML=currentItems.map((d,i)=>{
+    const catColor = CAT_COLORS[d.category]||'#888';
+    const urgClass = (d.heat_score>=90)?'urgency-now':(d.heat_score>=70)?'urgency-today':'';
+    const heatClass= (d.heat_score>=90)?'max':(d.heat_score>=70)?'high':'';
+    const isSel    = selected.has(d.id);
+    const urlEnc   = encodeURIComponent(d.url||'');
+    const titleEnc = encodeURIComponent(d.title||'');
+    const theme    = ART_THEMES[i % ART_THEMES.length];
+    const articleStyle = `animation-delay:${i*.02}s;--article-accent:${theme.accent};--article-bg:${theme.bg};--article-border:${theme.border}`;
+    const expanded = expandedId===d.id;
+    const tagHtml  = (d.tags||[]).slice(0,6).map(t=>`<span class="inline-tag">${safe(t)}</span>`).join('');
+
+    return `
+    <div class="article ${urgClass} ${isSel?'selected':''} ${expanded?'expanded':''}" id="art-${i}" style="${articleStyle}">
+      <div class="art-check ${isSel?'checked':''}" onclick="toggleSelect(event,${i},'${d.id}')"></div>
+      <div class="art-body">
+        <div class="art-meta">
+          <span class="art-source" style="color:${catColor}">${safe(d.source)}</span>
+          <span class="art-cat">${safe(d.category)}</span>
+          ${d.heat_score>=90?'<span class="badge badge-now">NOW</span>':d.heat_score>=70?'<span class="badge badge-today">TODAY</span>':''}
+          ${d.wiki_notes?'<span class="badge badge-wiki">Wiki</span>':''}
+          ${d.competitor_hit&&d.competitor_hit.length?'<span class="badge badge-comp">⚡</span>':''}
+        </div>
+        <div class="art-title" onclick="toggleInlineDetail(event,'${safeAttr(d.id)}')">${safe(d.title)}</div>
+        <div class="art-excerpt" onclick="toggleInlineDetail(event,'${safeAttr(d.id)}')">${safe(d.excerpt||'')}</div>
+        <div class="art-foot">
+          <span class="art-time">${safe(timeAgo(d.ingested_at))}</span>
+          ${d.city?`<span class="art-tag">${safe(d.city)}</span>`:''}
+          <span class="art-heat ${heatClass}">${safe(d.heat_score||'—')}</span>
+          <div class="art-share-row">
+            ${d.url?`<a class="art-share-btn" href="${safeAttr(d.url)}" target="_blank" rel="noopener" title="Read article">↗</a>`:''}
+            <a class="art-share-btn tw" href="https://twitter.com/intent/tweet?text=${titleEnc}&url=${urlEnc}" target="_blank" title="Twitter">𝕏</a>
+            <a class="art-share-btn wa" href="https://wa.me/?text=${titleEnc}%20${urlEnc}" target="_blank" title="WhatsApp">W</a>
+            <a class="art-share-btn li" href="https://www.linkedin.com/sharing/share-offsite/?url=${urlEnc}" target="_blank" title="LinkedIn">in</a>
+            <button class="art-share-btn cp" onclick="copyLink(event,'${safeAttr((d.url||'').replace(/'/g,''))}')" title="Copy link">🔗</button>
+            <button class="art-share-btn det" onclick="toggleInlineDetail(event,'${safeAttr(d.id)}')" title="${expanded?'Collapse':'Expand'}">${expanded?'−':'+'}</button>
+          </div>
+        </div>
+        ${expanded?`
+        <div class="inline-detail">
+          <div class="inline-head">Inline intelligence · no extra page</div>
+          <div class="inline-summary">${safe(d.excerpt||'No summary available for this signal.')}</div>
+          <div class="inline-tags">
+            <span class="inline-tag">${safe(d.source)}</span>
+            <span class="inline-tag">${safe(d.category||'signal')}</span>
+            ${d.city?`<span class="inline-tag">${safe(d.city)}</span>`:''}
+            ${tagHtml}
+          </div>
+          <div class="inline-actions">
+            ${d.url?`<a class="inline-action" href="${safeAttr(d.url)}" target="_blank" rel="noopener">Open source</a>`:''}
+            <button class="inline-action" onclick="copyLink(event,'${safeAttr((d.url||'').replace(/'/g,''))}')">Copy source link</button>
+            <button class="inline-action" onclick="toggleSelect(event,${i},'${d.id}')">${isSel?'Remove from selection':'Add to selection'}</button>
+          </div>
+        </div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleInlineDetail(e,id){
+  if(e) e.stopPropagation();
+  expandedId = expandedId===id ? null : id;
+  render();
+  if(expandedId){
+    requestAnimationFrame(()=>{
+      const index=currentItems.findIndex(item=>item.id===expandedId);
+      const art=document.getElementById('art-'+index);
+      if(art) art.scrollIntoView({block:'nearest',behavior:'smooth'});
+    });
+  }
+}
+
+function copyLink(e, url){
+  e.stopPropagation();
+  writeClipboard(url);
+}
+
+function timeAgo(iso){
+  if(!iso) return '—';
+  const d=Math.floor((Date.now()-new Date(iso))/1000);
+  if(d<60) return d+'s';
+  if(d<3600) return Math.floor(d/60)+'min';
+  if(d<86400) return Math.floor(d/3600)+'h';
+  return Math.floor(d/86400)+'d';
+}
+
+// ── SELECTION
+function toggleSelect(e,i,id){
+  e.stopPropagation();
+  if(selected.has(id)){ selected.delete(id); }
+  else { selected.add(id); }
+  updateSelBar();
+  // update card visually
+  const art=document.getElementById('art-'+i);
+  const chk=art.querySelector('.art-check');
+  if(selected.has(id)){ art.classList.add('selected'); chk.classList.add('checked'); }
+  else { art.classList.remove('selected'); chk.classList.remove('checked'); }
+}
+
+function updateSelBar(){
+  const bar=document.getElementById('sel-bar');
+  const count=document.getElementById('sel-count');
+  if(selected.size>0){
+    bar.classList.add('on');
+    count.textContent=selected.size+' article'+(selected.size>1?'s':'')+' selected';
+  } else {
+    bar.classList.remove('on');
+  }
+}
+
+function clearSelection(){
+  selected.clear();
+  updateSelBar();
+  render();
+}
+
+function getSelectedArticles(){
+  return allArticles.filter(a=>selected.has(a.id));
+}
+
+function exportSelected(){
+  const items=getSelectedArticles();
+  if(!items.length) return;
+  document.getElementById('export-sub').textContent=items.length+' article'+(items.length>1?'s':'')+' selected'+(items.length>1?'s':'');
+  document.getElementById('export-list').innerHTML=items.map(a=>`
+    <div class="export-item">
+      <div class="src-dot" style="background:${CAT_COLORS[a.category]||'#888'};flex-shrink:0;width:8px;height:8px;border-radius:50%"></div>
+      <div><strong>${safe(a.title)}</strong><br><span style="font-size:9px;color:var(--muted)">${safe(a.source)} · ${safe(a.category)}</span></div>
+    </div>
+  `).join('');
+  document.getElementById('export-modal').classList.add('on');
+}
+
+function shareSelected(){
+  const items=getSelectedArticles();
+  if(!items.length) return;
+  const text='Nocturne Intel — Selection :\n'+items.map(a=>`• ${a.title} (${a.source})\n  ${a.url}`).join('\n\n');
+  const encoded=encodeURIComponent(text);
+  window.open('https://wa.me/?text='+encoded,'_blank');
+}
+
+function setFmt(el,fmt){
+  document.querySelectorAll('.fmt-btn').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  exportFmt=fmt;
+}
+
+// Format: number. TITLE [Source · CAT · City · Heat N]\nSummary\nhttps://link
+function formatArticle(a, i){
+  const meta = [a.source, (a.category||'').toUpperCase(), a.city||null, 'Heat '+a.heat_score]
+    .filter(Boolean).join(' · ');
+  return `${i+1}. ${a.title} [${meta}]\n${a.excerpt||'—'}\n${a.url||'(no link)'}`;
+}
+
+function doExport(){
+  const items = getSelectedArticles();
+  if(!items.length) return;
+  const date     = new Date().toLocaleString('en-GB');
+  const filename = 'nocturne-intel-'+new Date().toISOString().slice(0,10);
+
+  if(exportFmt === 'pdf'){
+    const w = window.open('','_blank');
+    let html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Nocturne Intel</title>
+<style>
+  @page{margin:2.5cm 2cm}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,serif;max-width:700px;margin:0 auto;color:#1a1814;font-size:14px;line-height:1.6}
+  h1{font-size:18px;letter-spacing:5px;text-transform:uppercase;border-bottom:2px solid #1a1814;padding-bottom:10px;margin-bottom:4px;font-weight:400}
+  .gen{font-size:11px;color:#888;font-family:monospace;margin-bottom:40px}
+  .art{margin-bottom:44px;padding-bottom:44px;border-bottom:1px solid #ddd;page-break-inside:avoid}
+  .art:last-child{border:none;margin-bottom:0;padding-bottom:0}
+  .num{font-size:11px;font-family:monospace;color:#8b6914;margin-bottom:2px}
+  h2{font-size:19px;font-weight:400;line-height:1.3;color:#1a1814;margin:0 0 4px}
+  .meta{font-size:11px;font-family:monospace;color:#888;margin-bottom:14px}
+  .summary{font-size:14px;line-height:1.8;color:#4a4540;margin-bottom:16px}
+  .link{font-size:11px;font-family:monospace;word-break:break-all}
+  .link a{color:#8b6914;text-decoration:none}
+  .link a:hover{text-decoration:underline}
+</style></head><body>
+<h1>Nocturne Intel</h1>
+<div class="gen">Export · ${date} · ${items.length} signal${items.length>1?'s':''}</div>`;
+
+    items.forEach((a,i)=>{
+      const meta=[a.source,(a.category||'').toUpperCase(),a.city||null,'Heat '+a.heat_score].filter(Boolean).join(' · ');
+      html+=`<div class="art">
+<div class="num">${i+1}.</div>
+<h2>${safe(a.title)}</h2>
+<div class="meta">[${safe(meta)}]</div>
+<div class="summary">${safe(a.excerpt||'—')}</div>
+<div class="link"><a href="${safeAttr(a.url||'#')}" target="_blank">${safe(a.url||'(no link)')}</a></div>
+</div>`;
+    });
+
+    html += '</body></html>';
+    w.document.write(html);
+    w.document.close();
+    setTimeout(()=>w.print(), 500);
+    closeExport();
+    return;
+  }
+
+  if(exportFmt === 'txt'){
+    const lines = ['NOCTURNE INTEL — Export', date, '='.repeat(60), ''];
+    items.forEach((a,i)=>{ lines.push(formatArticle(a,i)); lines.push(''); lines.push('—'.repeat(60)); lines.push(''); });
+    const blob = new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});
+    const url  = URL.createObjectURL(blob);
+    const el   = document.createElement('a');
+    el.href=url; el.download=filename+'.txt'; el.click();
+    URL.revokeObjectURL(url);
+    closeExport();
+    return;
+  }
+
+  if(exportFmt === 'md'){
+    let content = `# Nocturne Intel — Export\n*${date} · ${items.length} signals*\n\n---\n\n`;
+    items.forEach((a,i)=>{
+      const meta=[a.source,(a.category||'').toUpperCase(),a.city||null,'Heat **'+a.heat_score+'**'].filter(Boolean).join(' · ');
+      content+=`## ${i+1}. ${a.title}\n*${meta}*\n\n${a.excerpt||'—'}\n\n${a.url||'(no link)'}\n\n---\n\n`;
+    });
+    const blob = new Blob([content],{type:'text/markdown;charset=utf-8'});
+    const url  = URL.createObjectURL(blob);
+    const el   = document.createElement('a');
+    el.href=url; el.download=filename+'.md'; el.click();
+    URL.revokeObjectURL(url);
+    closeExport();
+    return;
+  }
+
+  if(exportFmt === 'csv'){
+    const esc = s => '"'+(s||'').replace(/"/g,'""')+'"';
+    const rows = ['"No.","Title","Source","Category","City","Heat","Summary","Link","Date"'];
+    items.forEach((a,i)=>rows.push([i+1,esc(a.title),esc(a.source),esc(a.category),esc(a.city||''),a.heat_score,esc(a.excerpt),esc(a.url),esc(a.ingested_at)].join(',')));
+    const blob = new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv;charset=utf-8'});
+    const url  = URL.createObjectURL(blob);
+    const el   = document.createElement('a');
+    el.href=url; el.download=filename+'.csv'; el.click();
+    URL.revokeObjectURL(url);
+    closeExport();
+    return;
+  }
+
+  if(exportFmt === 'json'){
+    const data = items.map((a,i)=>({
+      number:i+1, title:a.title,
+      meta:`[${[a.source,(a.category||'').toUpperCase(),a.city||null,'Heat '+a.heat_score].filter(Boolean).join(' · ')}]`,
+      summary:a.excerpt||'—', link:a.url||'',
+      source:a.source, category:a.category, city:a.city||null, heat:a.heat_score, date:a.ingested_at
+    }));
+    const blob = new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    const url  = URL.createObjectURL(blob);
+    const el   = document.createElement('a');
+    el.href=url; el.download=filename+'.json'; el.click();
+    URL.revokeObjectURL(url);
+    closeExport();
+  }
+}
+
+function shareSelectionLink(){
+  const items=getSelectedArticles();
+  const text='Nocturne Intel — '+items.length+' selected signals :\n'+items.map(a=>`• ${a.title} (${a.source}) ${a.url}`).join('\n');
+  writeClipboard(text,'Selection copied to clipboard');
+}
+
+function closeExport(){ document.getElementById('export-modal').classList.remove('on'); }
+function closeExportIfBg(e){ if(e.target===document.getElementById('export-modal')) closeExport(); }
+
+// ── DETAIL
+function openDetail(i){
+  const d=currentItems[i];
+  if(!d) return;
+  curArticle=d;
+
+  document.getElementById('d-source').textContent=d.source+' · '+(d.category||'').toUpperCase();
+  document.getElementById('d-heat').textContent='HEAT '+d.heat_score;
+
+  const ub=document.getElementById('d-urgency-badge');
+  if(d.heat_score>=90){ ub.textContent='NOW'; ub.className='det-urgency badge badge-now'; }
+  else if(d.heat_score>=70){ ub.textContent='TODAY'; ub.className='det-urgency badge badge-today'; }
+  else { ub.textContent=''; ub.className='det-urgency'; }
+
+  document.getElementById('d-title').textContent=d.title;
+
+  const metaParts=[timeAgo(d.ingested_at)+' ago'];
+  let metaHtml=metaParts.map(p=>`<span>${safe(p)}</span>`).join('');
+  if(d.city) metaHtml+=`<span class="det-city">${safe(d.city)}</span>`;
+  document.getElementById('d-meta').innerHTML=metaHtml;
+
+  const rel=document.getElementById('d-relevance');
+  if(d.relevance){ rel.textContent='→ '+d.relevance; rel.style.display='block'; }
+  else rel.style.display='none';
+
+  document.getElementById('d-excerpt').textContent=d.excerpt||'';
+
+  const comp=document.getElementById('d-comp');
+  if(d.competitor_hit&&d.competitor_hit.length){ comp.textContent='⚡ Competitor detected : '+d.competitor_hit.join(', '); comp.classList.add('on'); }
+  else comp.classList.remove('on');
+
+  // Article link — opens directly in a new window
+  const lk = document.getElementById('d-link');
+  if(d.url && d.url !== '#'){
+    lk.href = d.url;
+    lk.onclick = null;
+    lk.style.display = 'inline-flex';
+  } else {
+    lk.style.display = 'none';
+  }
+
+  // Social sharing
+  const title=encodeURIComponent(d.title);
+  const url=encodeURIComponent(d.url||window.location.href);
+  const src=encodeURIComponent('via Nocturne Intel | '+d.source);
+  document.getElementById('share-tw').href=`https://twitter.com/intent/tweet?text=${title}&url=${url}&via=NocturneIntel`;
+  document.getElementById('share-li').href=`https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
+  document.getElementById('share-wa').href=`https://wa.me/?text=${title}%20${url}`;
+  document.getElementById('share-mail').href=`mailto:?subject=${title}&body=Nocturne%20Intel%20signal%3A%20${title}%0A%0A${encodeURIComponent(d.excerpt||'')}%0A%0ARead%3A%20${url}`;
+
+  // Wiki
+  renderWiki(d.wiki_history||[]);
+  document.getElementById('wi').value='';
+  document.getElementById('wiki-msg').textContent='';
+  document.getElementById('share-result').classList.remove('on');
+
+  // Open the panel
+  document.getElementById('detail').classList.add('on');
+  document.getElementById('detail').scrollTop=0;
+}
+
+// Close detail — return to feed
+function closeDetail(){
+  document.getElementById('detail').classList.remove('on');
+  curArticle=null;
+}
+
+// Copy link article
+function copyArticleLink(){
+  const url=curArticle?.url||window.location.href;
+  writeClipboard(url);
+}
+
+// ── WIKI
+function renderWiki(entries){
+  const el=document.getElementById('wiki-entries');
+  if(!entries.length){ el.innerHTML='<p style="font-size:11px;color:var(--muted);margin-bottom:12px">No note for this signal.</p>'; return; }
+  el.innerHTML=entries.map(e=>`
+    <div class="we">
+      <div class="we-meta"><span>v${safe(e.version)}</span><span>${safe(e.author)}</span><span class="role">${safe(e.role||'')}</span><span>${safe(new Date(e.created_at).toLocaleString('en-GB'))}</span></div>
+      <div class="we-text">${safe(e.note)}</div>
+    </div>`).join('');
+}
+
+async function saveWiki(){
+  const note=document.getElementById('wi').value.trim();
+  const author=document.getElementById('wauth').value.trim()||'Owner';
+  const role=document.getElementById('wrole').value;
+  const msg=document.getElementById('wiki-msg');
+  if(!note||!curArticle) return;
+
+  try{
+    const r=await fetch(`${API}/api/wiki/${curArticle.id}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({note,author,role}),signal:AbortSignal.timeout(3000)});
+    const d=await r.json();
+    msg.textContent='✓ v'+d.version; msg.style.color='var(--green)';
+  }catch(e){
+    // Local fallback
+    if(!curArticle.wiki_history) curArticle.wiki_history=[];
+    const v=curArticle.wiki_history.length+1;
+    curArticle.wiki_history.unshift({note,author,role,version:v,created_at:new Date().toISOString()});
+    curArticle.wiki_notes=note;
+    msg.textContent='✓ v'+v+' (local)'; msg.style.color='var(--green)';
+  }
+  document.getElementById('wi').value='';
+  renderWiki(curArticle.wiki_history||[]);
+}
+
+// ── TIMED SHARE
+async function makeShare(){
+  const days=parseInt(document.getElementById('s-days').value)||7;
+  const label=document.getElementById('s-label').value.trim();
+  try{
+    const r=await fetch(`${API}/api/share/${curArticle?.id}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({days,label}),signal:AbortSignal.timeout(3000)});
+    const d=await r.json();
+    document.getElementById('share-url').textContent=window.location.origin+d.url;
+  }catch(e){
+    document.getElementById('share-url').textContent=(curArticle?.url||window.location.href)+' · expires in '+days+' days';
+  }
+  document.getElementById('share-result').classList.add('on');
+}
+
+function copyShare(){
+  const text=document.getElementById('share-url').textContent;
+  const el=document.querySelector('#share-result .copy-btn');
+  if(navigator.clipboard?.writeText){
+    navigator.clipboard.writeText(text).then(()=>{
+      el.textContent='✓ copied'; setTimeout(()=>el.textContent='copy',2000);
+    }).catch(()=>fallbackCopy(text,'Share link copied'));
+    return;
+  }
+  fallbackCopy(text,'Share link copied');
+  if(el){
+    el.textContent='✓ copied'; setTimeout(()=>el.textContent='copy',2000);
+  }
+}
+
+function exportPDF(days){
+  const cutoff=Date.now()-(days*86400000);
+  const items=(currentItems.length?currentItems:allArticles).filter(a=>new Date(a.ingested_at).getTime()>=cutoff);
+  const reportItems=items.length?items:(currentItems.length?currentItems:allArticles).slice(0,20);
+  const w=window.open('','_blank');
+  if(!w){ showToast('info','Popup blocked'); return; }
+  const date=new Date().toLocaleString('en-GB');
+  let html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Nocturne Intel ${days}d</title>
+<style>
+  @page{margin:2.2cm 1.8cm}
+  body{font-family:Georgia,serif;max-width:760px;margin:0 auto;color:#1a1814;font-size:14px;line-height:1.6}
+  h1{font-size:18px;letter-spacing:5px;text-transform:uppercase;border-bottom:2px solid #1a1814;padding-bottom:10px;margin-bottom:4px;font-weight:400}
+  .gen{font-size:11px;color:#777;font-family:monospace;margin-bottom:34px}
+  .art{margin-bottom:32px;padding-bottom:32px;border-bottom:1px solid #ddd;page-break-inside:avoid}
+  h2{font-size:18px;font-weight:400;line-height:1.3;margin:0 0 6px}
+  .meta,.link{font-size:11px;font-family:monospace;color:#777;word-break:break-all}
+  .summary{margin:12px 0;color:#444}
+  a{color:#8b6914;text-decoration:none}
+</style></head><body><h1>Nocturne Intel</h1><div class="gen">${days}d report · ${date} · ${reportItems.length} signal${reportItems.length>1?'s':''}</div>`;
+  reportItems.forEach((a,i)=>{
+    const meta=[a.source,(a.category||'').toUpperCase(),a.city||null,'Heat '+a.heat_score].filter(Boolean).join(' · ');
+    html+=`<div class="art"><div class="meta">${i+1}. ${safe(meta)}</div><h2>${safe(a.title)}</h2><div class="summary">${safe(a.excerpt||'—')}</div><div class="link"><a href="${safeAttr(a.url||'#')}" target="_blank">${safe(a.url||'(no link)')}</a></div></div>`;
+  });
+  html+='</body></html>';
+  w.document.write(html);
+  w.document.close();
+  setTimeout(()=>w.print(),500);
+}
+
+// ── STATS backend
+async function updateStats(){
+  try{
+    const r=await fetch(`${API}/api/stats`,{signal:AbortSignal.timeout(3000)});
+    const d=await r.json();
+    const total=document.getElementById('s-total');
+    if(total) total.textContent=d.total||0;
+    const last24=document.getElementById('s-24h');
+    if(last24) last24.textContent=d.last_24h||0;
+    const now=document.getElementById('s-now');
+    if(now) now.textContent=d.now_alerts||0;
+    const comp=document.getElementById('s-comp');
+    if(comp) comp.textContent=d.competitors||0;
+  }catch(e){}
+}
+
+// ── SCRAPE
+async function scrape(){
+  const btn=document.getElementById('scr-btn');
+  const msg=document.getElementById('scr-msg');
+  btn.disabled=true; btn.textContent='↻ Working...';
+  msg.style.display='block'; msg.style.color='var(--muted)'; msg.textContent='Loading...';
+  try{
+    await fetch(`${API}/api/scrape`,{method:'POST',signal:AbortSignal.timeout(3000)});
+    msg.textContent='✓ Backend scrape started'; msg.style.color='var(--green)';
+    setTimeout(loadFeed,8000);
+  }catch(e){
+    await loadFeed();
+    msg.textContent='✓ Reloaded via direct RSS'; msg.style.color='var(--green)';
+  }
+  btn.disabled=false; btn.textContent='↻ Refresh All Feeds';
+}
+
+// ── BRIEF
+function renderBriefLinks(items){
+  const el=document.getElementById('brief-box');
+  if(!items.length){ el.textContent='Start the feed to see the brief.'; return; }
+  el.innerHTML=items.slice(0,5).map((a,i)=>`
+    <a class="brief-link" href="${safeAttr(a.url||'#')}" target="_blank" rel="noopener">
+      <strong>${i+1}. [${safe(a.heat_score)}]</strong>${safe(a.title.slice(0,78))}
+      <span class="brief-source">${safe(a.source)} · ${safe(a.category||'signal')}</span>
+    </a>
+  `).join('');
+}
+async function loadBrief(){
+  const el=document.getElementById('brief-box');
+  el.textContent='Loading...';
+  try{
+    const r=await fetch(`${API}/api/brief/latest`,{signal:AbortSignal.timeout(3000)});
+    const d=await r.json();
+    if(d.content && !allArticles.length){ el.textContent=d.content; return; }
+    renderBriefLinks(allArticles.slice().sort((a,b)=>b.heat_score-a.heat_score));
+  }catch(e){
+    if(allArticles.length){
+      renderBriefLinks(allArticles.slice().sort((a,b)=>b.heat_score-a.heat_score));
+    } else el.textContent='Start the feed to see the brief.';
+  }
+}
+
+// ── TOAST
+function showToast(type,text){
+  const c=document.getElementById('toasts');
+  const el=document.createElement('div');
+  el.className='toast '+(type==='comp'?'comp':'');
+  el.innerHTML=`<div class="toast-type">${type==='heat'?'🔥 Heat Alert':type==='comp'?'⚡ Competitor':'ℹ Info'}</div><div class="toast-text">${safe(text)}</div>`;
+  c.appendChild(el);
+  setTimeout(()=>el.remove(),5000);
+}
+
+// ── SSE
+function connectSSE(){
+  try{
+    if(window.location.protocol === 'file:') return;
+    const es=new EventSource(`${API}/api/stream`);
+    es.onmessage=e=>{ const a=JSON.parse(e.data); showToast(a.type,a.title?.slice(0,70)||'New alert'); };
+    es.onerror=()=>{
+      es.close();
+      clearTimeout(sseRetryTimer);
+      sseRetryTimer=setTimeout(connectSSE,15000);
+    };
+  }catch(e){}
+}
+
+// ── TICKER
+const TICKER_ITEMS=[
+  {type:'city',text:'IBIZA CITY PULSE 99° · PEAK SEASON',query:'Ibiza'},
+  {type:'news',text:'USHUAIA CASHLESS BLOCKCHAIN PAYMENTS',url:'https://mixmag.net/features'},
+  {type:'city',text:'BERLIN CITY PULSE 97° · BERGHAIN OPEN',query:'Berlin'},
+  {type:'news',text:'AI DJS READ CROWD BIOMETRICS IN REAL TIME',url:'https://www.wired.com/category/artificial-intelligence/'},
+  {type:'city',text:'DUBAI CITY PULSE 92° · HNWI SEASON',query:'Dubai'},
+  {type:'news',text:'DUBAI VIP TABLE MINIMUMS SURGE',url:'https://robbreport.com/lifestyle/'},
+  {type:'city',text:'TOKYO CITY PULSE 84° · AI LIGHTING',query:'Tokyo'},
+  {type:'news',text:'SPATIAL AUDIO IN PREMIUM VENUES',url:'https://www.wallpaper.com/design-interiors'},
+  {type:'city',text:'SEOUL CITY PULSE 81° · FESTIVAL RISE',query:'Seoul'},
+  {type:'news',text:'LONG-TERM CLUB RESIDENCIES GAIN MOMENTUM',url:'https://pitchfork.com/features/'},
+];
+function renderTicker(){
+  const items=[...TICKER_ITEMS,...TICKER_ITEMS];
+  document.getElementById('ticker-scroll').innerHTML=items.map(item=>{
+    if(item.type==='city'){
+      return `<button class="ticker-item ticker-city" onclick="cityFilter('${safeAttr(item.query)}')">${safe(item.text)}</button>`;
+    }
+    return `<a class="ticker-item ticker-link" href="${safeAttr(item.url)}" target="_blank" rel="noopener">${safe(item.text)}</a>`;
+  }).join('');
+}
+renderTicker();
+
+// ── INIT
+loadFeed();
+connectSSE();
+setInterval(()=>{ updateStats(); },60000);
+setInterval(()=>{ if(!expandedId) loadFeed(); },180000);
+</script>
+</body>
+</html>
